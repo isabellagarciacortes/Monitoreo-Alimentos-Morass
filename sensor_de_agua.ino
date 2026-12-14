@@ -1,15 +1,15 @@
 const int PIN_SENSOR = 34;
 const int PIN_BOMBA  = 26;
-const int PIN_BUZZER = 27;                        // buzzer (por el segundo 2N2222)
+const int PIN_BUZZER = 27;                       
 
 const int UMBRAL_ON  = 200;
-const int UMBRAL_OFF = 60;                        // más bajo para tolerar fluctuaciones
+const int UMBRAL_OFF = 60;                        
 const int LECTURAS_CONFIRMACION = 5;
-const unsigned long TIEMPO_MIN_ENCENDIDA = 5000;  // mínimo 5 s encendida
-const unsigned long TIEMPO_SECO_PARA_APAGAR = 3000; // sensor seco 3 s seguidos
+const unsigned long TIEMPO_MIN_ENCENDIDA = 5000;  
+const unsigned long TIEMPO_SECO_PARA_APAGAR = 3000; 
 const unsigned long TIEMPO_MAX_BOMBA = 60000;
 
-// Aviso del buzzer: 10 pitidos de 100 ms con pausas de 100 ms = unos 2 s en total
+
 const int NUM_PITIDOS = 10;
 const int MS_PITIDO   = 100;
 const int MS_PAUSA    = 100;
@@ -36,7 +36,7 @@ void apagarBomba() {
   digitalWrite(PIN_BOMBA, LOW);
 }
 
-// Varios pitidos cortos seguidos (la bomba ya está apagada cuando se llama)
+
 void pitarAviso() {
   for (int i = 0; i < NUM_PITIDOS; i++) {
     digitalWrite(PIN_BUZZER, HIGH);
@@ -84,7 +84,7 @@ void loop() {
     if (minimoCumplido && secoSostenido) {
       apagarBomba();
       Serial.println("Sin agua: aviso");
-      pitarAviso();                                 // pitidos al quedarse sin agua
+      pitarAviso();                                 
     }
 
     if (ahora - inicioBomba > TIEMPO_MAX_BOMBA) {
